@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prisme · Envio de Mensagem de Teste</title>
+    <meta name="description" content="Ferramenta para envio de templates do WhatsApp via Cloud API">
+    <meta name="author" content="Prisme" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://placehold.co/1200x630/0D4651/FFFFFF?text=Prisme+Test+Sender">
+    <meta property="og:title" content="Prisme · Envio de Mensagem de Teste">
+    <meta property="og:description" content="Ferramenta para envio de templates do WhatsApp via Cloud API">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://placehold.co/1200x630/0D4651/FFFFFF?text=Prisme+Test+Sender">
+    <meta name="twitter:title" content="Prisme · Envio de Mensagem de Teste">
+    <meta name="twitter:description" content="Ferramenta para envio de templates do WhatsApp via Cloud API">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://placehold.co/32x32/0D4651/FFFFFF?text=P">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://rsms.me/">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: hsl(210, 40%, 98%); /* Similar to original --background */
+            color: hsl(193, 100%, 10%); /* Similar to original --foreground */
+        }
+        .card {
+            background-color: hsl(0, 0%, 100%); /* Similar to original --card */
+            border-color: hsl(193, 20%, 88%); /* Similar to original --border */
+            border-radius: 1rem; /* --radius */
+        }
+        .card-header {
+             border-bottom-color: hsl(193, 20%, 88%);
+        }
+        .input, .select {
+            border-color: hsl(193, 20%, 90%); /* Similar to original --input */
+            background-color: hsl(0, 0%, 100%);
+            border-radius: calc(1rem - 2px); /* radius - 2px */
+        }
+        .input:focus-visible, .select:focus-visible {
+             outline-color: hsl(193, 100%, 16%); /* Similar to original --ring */
+             outline-offset: 2px;
+             outline-width: 2px;
+             outline-style: solid;
+             border-color: hsl(193, 100%, 16%);
+        }
+        .button-primary {
+            background-color: hsl(193, 100%, 16%); /* --primary */
+            color: hsl(0, 0%, 100%); /* --primary-foreground */
+            border-radius: calc(1rem - 2px);
+        }
+        .button-primary:hover {
+            background-color: hsl(193, 100%, 14%); /* Slightly darker primary */
+        }
+        .button-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .muted-foreground {
+            color: hsl(193, 20%, 40%); /* --muted-foreground */
+        }
+        .label {
+             font-weight: 500;
+             color: hsl(193, 100%, 10%);
+        }
+        /* Custom scrollbar for pre */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: hsl(193, 20%, 96%); /* --muted */
+            border-radius: 4px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: hsl(193, 20%, 88%); /* --border */
+            border-radius: 4px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: hsl(193, 20%, 80%); /* Darker border */
+        }
+        /* Message Box Styles */
+        #message-box {
+            border-radius: calc(1rem - 2px);
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+        }
+        #message-box.success {
+            background-color: hsl(143, 85%, 96%);
+            border: 1px solid hsl(145, 92%, 91%);
+            color: hsl(140, 100%, 27%);
+        }
+        #message-box.error {
+            background-color: hsl(359, 100%, 97%);
+            border: 1px solid hsl(359, 100%, 94%);
+            color: hsl(360, 100%, 45%);
+        }
+    </style>
+</head>
+
+<body class="py-8 px-4">
+    <div class="mx-auto max-w-lg"> <!-- Changed max-w-[640px] to max-w-lg for standard Tailwind -->
+
+        <!-- Header -->
+        <div class="mb-8">
+            <!-- Back Button simulation -->
+            <button onclick="window.history.back()" class="mb-4 -ml-2 inline-flex items-center rounded-md px-3 py-1.5 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-4 w-4"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                Voltar
+            </button>
+            <div class="flex items-center gap-4">
+                <img src="https://placehold.co/150x50/0D4651/FFFFFF?text=Prisme" alt="Prisme Logo" class="h-10 w-auto rounded">
+                <div>
+                    <h1 class="text-2xl font-bold">Enviar template no WhatsApp</h1>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="card shadow-sm border">
+            <div class="card-header p-6 border-b">
+                <h3 class="text-lg font-semibold leading-none tracking-tight">Detalhes da mensagem</h3>
+                <p class="text-sm muted-foreground mt-1">Preencha os campos abaixo para enviar uma mensagem de teste via WhatsApp Cloud API.</p>
+            </div>
+            <div class="p-6">
+                <form id="whatsapp-form" class="space-y-6">
+                    <!-- Template Name -->
+                    <div class="space-y-2">
+                        <label for="template_name" class="label text-sm">Template</label>
+                        <select id="template_name" name="template_name" class="select block h-10 w-full rounded-md border bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                            <option value="hello_world">hello_world</option>
+                            <!-- Add other template options here if needed -->
+                        </select>
+                    </div>
+
+                    <!-- Phone Number ID -->
+                    <div class="space-y-2">
+                        <label for="phone_number_id" class="label text-sm">Phone Number ID</label>
+                         <select id="phone_number_id" name="phone_number_id" class="select block h-10 w-full rounded-md border bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                            <option value="145966978609560">145966978609560</option>
+                            <!-- Add other ID options here if needed -->
+                        </select>
+                        <p class="text-sm muted-foreground">ID do número remetente (Cloud API).</p>
+                    </div>
+
+                    <!-- Recipient Phone -->
+                    <div class="space-y-2">
+                        <label for="to_phone" class="label text-sm">Telefone do destinatário (Brasil)</label>
+                        <input id="to_phone" name="to_phone" type="tel" placeholder="(00) 00000-0000" required
+                            class="input flex h-10 w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                            maxlength="15" />
+                        <p class="text-sm muted-foreground">Digite o WhatsApp do destinatário. O DDI +55 será adicionado automaticamente.</p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submit-button" class="button-primary inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        Enviar mensagem
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Message Box -->
+        <div id="message-box" class="hidden"></div>
+
+        <!-- Details Card (Initially Hidden) -->
+        <div id="details-card" class="card shadow-sm border mt-6 hidden">
+             <div class="card-header p-6 border-b">
+                <h3 class="text-lg font-semibold leading-none tracking-tight">Detalhes do envio</h3>
+                <p class="text-sm muted-foreground mt-1">Informações sobre a requisição e resposta do servidor.</p>
+            </div>
+            <div class="p-6 space-y-6">
+                 <div>
+                    <label class="label mb-2 block text-sm font-medium">Payload enviado</label>
+                    <pre id="payload-details" class="overflow-x-auto rounded-lg bg-gray-100 p-4 text-xs"></pre>
+                </div>
+                 <div>
+                    <label class="label mb-2 block text-sm font-medium">Resposta do webhook / API</label>
+                    <pre id="response-details" class="overflow-x-auto rounded-lg bg-gray-100 p-4 text-xs"></pre>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('whatsapp-form');
+        const submitButton = document.getElementById('submit-button');
+        const toPhoneInput = document.getElementById('to_phone');
+        const messageBox = document.getElementById('message-box');
+        const detailsCard = document.getElementById('details-card');
+        const payloadDetails = document.getElementById('payload-details');
+        const responseDetails = document.getElementById('response-details');
+        const webhookUrl = 'https://prismen8n.prismeapp.com.br/webhook/4acc8e44-2698-4149-9ace-f6303400755a';
+
+        // --- Phone Input Formatting ---
+        function formatPhoneNumber(value) {
+            const digits = value.replace(/\D/g, '');
+            let formatted = '';
+            if (digits.length <= 2) {
+                formatted = `(${digits}`;
+            } else if (digits.length <= 7) {
+                formatted = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+            } else {
+                formatted = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7, 11)}`;
+            }
+            return formatted;
+        }
+
+        toPhoneInput.addEventListener('input', (event) => {
+            const formatted = formatPhoneNumber(event.target.value);
+            event.target.value = formatted;
+        });
+
+        // --- Form Submission ---
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            submitButton.disabled = true;
+            submitButton.textContent = 'Enviando...';
+            messageBox.classList.add('hidden');
+            detailsCard.classList.add('hidden');
+
+            const templateName = document.getElementById('template_name').value;
+            const phoneNumberId = document.getElementById('phone_number_id').value;
+            const toPhoneRaw = toPhoneInput.value;
+            const toPhoneDigits = toPhoneRaw.replace(/\D/g, '');
+
+            // --- Validation ---
+            if (toPhoneDigits.length !== 11) {
+                showMessage('O telefone deve ter 11 dígitos (DDD + 9 dígitos).', 'error');
+                submitButton.disabled = false;
+                submitButton.textContent = 'Enviar mensagem';
+                return;
+            }
+
+            // --- Construct Payload ---
+            const payload = {
+                messaging_product: "whatsapp",
+                from_phone_number_id: phoneNumberId,
+                to: `55${toPhoneDigits}`,
+                type: "template",
+                template: {
+                    name: templateName,
+                    language: { code: "en_US" } // Assuming en_US, adjust if needed
+                },
+                 debug: {
+                    ui_origin: "lovable-prisme-test-sender", // Updated origin
+                    sent_at: new Date().toISOString()
+                }
+            };
+
+            payloadDetails.textContent = JSON.stringify(payload, null, 2);
+
+            // --- Send Request ---
+            try {
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                let responseData;
+                try {
+                     responseData = await response.json(); // Attempt to parse as JSON first
+                     responseDetails.textContent = JSON.stringify(responseData, null, 2);
+                } catch (jsonError) {
+                    // If JSON parsing fails, try reading as text
+                    const responseText = await response.text();
+                    responseData = { rawResponse: responseText }; // Store raw text
+                    responseDetails.textContent = responseText; // Display raw text
+                     console.warn("Response was not valid JSON, displaying as text:", responseText);
+                }
+
+
+                detailsCard.classList.remove('hidden');
+
+                if (response.ok) {
+                    showMessage('Mensagem enviada com sucesso — verifique o WhatsApp do destinatário.', 'success');
+                } else {
+                     showMessage(`Falha ao enviar (${response.status}). Verifique os detalhes e tente novamente.`, 'error');
+                     console.error('Server Response:', responseData);
+                }
+
+            } catch (error) {
+                console.error('Fetch Error:', error);
+                responseDetails.textContent = `Erro de rede ou fetch: ${error.message || String(error)}`;
+                detailsCard.classList.remove('hidden');
+                showMessage('Falha na comunicação. Verifique a conexão ou a URL do webhook.', 'error');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Enviar mensagem';
+            }
+        });
+
+        // --- Message Display ---
+        function showMessage(text, type = 'info') { // type can be 'success', 'error', 'info'
+            messageBox.textContent = text;
+            messageBox.className = ''; // Clear existing classes
+            messageBox.classList.add('block', type); // Add type class ('success' or 'error')
+        }
+
+    </script>
+</body>
+
+</html>
+
